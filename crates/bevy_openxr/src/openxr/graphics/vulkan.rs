@@ -434,7 +434,16 @@ fn init_from_instance_and_dev(
     let wgpu_instance =
         unsafe { wgpu::Instance::from_hal::<wgpu_hal::api::Vulkan>(wgpu_vk_instance) };
     let wgpu_adapter = unsafe { wgpu_instance.create_adapter_from_hal(wgpu_exposed_adapter) };
-    let limits = wgpu_adapter.limits();
+    let mut limits = wgpu_adapter.limits();
+    // wgpu-core clamps these for indirect-call validation, but
+    // create_device_from_hal bypasses that adjustment. NVIDIA reports a
+    // max_buffer_size above u32::MAX, which trips wgpu's indirect validation
+    // assertion.
+    limits.max_buffer_size = limits.max_buffer_size.min(u32::MAX as u64);
+    limits.max_uniform_buffer_binding_size =
+        limits.max_uniform_buffer_binding_size.min(u32::MAX as u64);
+    limits.max_storage_buffer_binding_size =
+        limits.max_storage_buffer_binding_size.min(u32::MAX as u64);
     debug!("wgpu_limits: {limits:#?}");
     let (wgpu_device, wgpu_queue) = unsafe {
         wgpu_adapter.create_device_from_hal(
