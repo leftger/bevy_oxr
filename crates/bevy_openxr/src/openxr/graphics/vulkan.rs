@@ -99,6 +99,7 @@ unsafe impl GraphicsExt for openxr::Vulkan {
                     usage: wgpu::TextureUsages::RENDER_ATTACHMENT | wgpu::TextureUsages::COPY_DST,
                     view_formats: &[],
                 },
+                TextureUses::COLOR_TARGET,
             )
         };
         Ok(texture)

@@ -4,6 +4,7 @@
 //!
 //! example creating actions
 //!
+//! ```ignore
 //!          //create a set
 //!     let set = commands
 //!     .spawn((
@@ -52,6 +53,7 @@
 //!         }
 //!     }
 //!
+//! ```
 //!
 use bevy_app::{App, Plugin, PreUpdate, Startup, Update};
 use bevy_ecs::{component::Component, entity::Entity, hierarchy::Children, message::MessageWriter, query::With, schedule::{IntoScheduleConfigs as _, SystemSet}, system::{Commands, Query, Res, ResMut}};

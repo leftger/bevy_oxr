@@ -37,6 +37,7 @@ bevy_transform.workspace = true
 bevy_camera.workspace = true
 bevy_derive.workspace = true
 bevy_platform.workspace = true
+bevy_extract.workspace = true
 bevy_winit = { workspace = true, optional = true }
 bevy_window = { workspace = true, optional = true }
 

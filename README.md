@@ -2,6 +2,11 @@
 
 A crate for adding openxr (and in the future webxr) support to Bevy. 
 
+> **Fork status:** local fork of `awtterpip/bevy_oxr` 0.6.0, ported to
+> **Bevy 0.20.1 / wgpu 30** and versioned as **0.7.0**. The OpenXR backend and
+> examples compile, and the `bevy_mod_xr` unit tests pass on Linux/Vulkan.
+> Windows runtime behaviour (SteamVR/OpenXR) has not been tested yet.
+
 To see it in action run the example in `crates/bevy_openxr/examples` with `cargo run -p bevy_mod_openxr --example 3d_scene`
 
 ## Discord

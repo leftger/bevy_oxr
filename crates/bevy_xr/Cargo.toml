@@ -25,6 +25,7 @@ bevy_color = { workspace = true, optional = true }
 bevy_transform.workspace = true
 bevy_camera.workspace = true
 bevy_derive.workspace = true
+bevy_extract.workspace = true
 
 [lints.clippy]
 too_many_arguments = "allow"
