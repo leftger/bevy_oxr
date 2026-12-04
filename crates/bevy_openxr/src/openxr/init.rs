@@ -258,9 +258,8 @@ impl OxrInitPlugin {
         OxrEnabledExtensions,
         SessionGraphicsCreateInfo,
     )> {
-        #[cfg(windows)]
-        let entry = OxrEntry(openxr::Entry::linked());
-        #[cfg(not(windows))]
+        // Load the runtime-provided loader on every platform. Windows uses
+        // openxr_loader.dll from the OpenXR runtime (SteamVR).
         let entry = OxrEntry(unsafe { openxr::Entry::load()? });
 
         #[cfg(target_os = "android")]
